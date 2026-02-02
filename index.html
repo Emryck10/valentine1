@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will you be my Valentine?</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a0a0f 0%, #2d1b2e 30%, #1a0a0f 70%, #3d1f3d 100%);
+      font-family: Georgia, "Times New Roman", serif;
+      color: #ffd4e5;
+      overflow-x: hidden;
+      padding: 1rem;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 2rem;
+      text-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 15px rgba(255, 105, 180, 0.3); }
+      to   { text-shadow: 0 0 25px rgba(255, 182, 193, 0.5); }
+    }
+
+    .buttons {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 2rem auto 0;
+      min-height: 200px;
+    }
+
+    .btn {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      padding: 0.9rem 2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-yes {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(145deg, #e91e63, #c2185b);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(233, 30, 99, 0.5);
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-50%) scale(1.08);
+      box-shadow: 0 6px 28px rgba(233, 30, 99, 0.6);
+    }
+
+    .btn-no {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(145deg, #555, #333);
+      color: #ccc;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      cursor: default;
+      transition: left 0.08s ease-out, top 0.08s ease-out;
+    }
+
+    .hearts-result {
+      display: none;
+      margin-top: 2rem;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .hearts-result.show {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .hearts-result h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      margin-bottom: 1.5rem;
+      color: #ffb6c1;
+    }
+
+    .hearts-animation {
+      width: 280px;
+      height: 240px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 2rem;
+      color: #e91e63;
+      text-shadow: 0 0 12px rgba(233, 30, 99, 0.6);
+      animation: float 1.5s ease-in-out infinite;
+    }
+
+    .heart:nth-child(1) { left: 20%;  top: 10%;  animation-delay: 0s;     font-size: 2.2rem; }
+    .heart:nth-child(2) { left: 70%;  top: 15%;  animation-delay: 0.2s;   font-size: 1.8rem; }
+    .heart:nth-child(3) { left: 45%;  top: 25%;  animation-delay: 0.4s;   font-size: 2.5rem; }
+    .heart:nth-child(4) { left: 15%;  top: 50%;  animation-delay: 0.1s;   font-size: 1.6rem; }
+    .heart:nth-child(5) { left: 75%;  top: 45%;  animation-delay: 0.3s;   font-size: 2rem; }
+    .heart:nth-child(6) { left: 35%;  top: 60%;  animation-delay: 0.5s;   font-size: 1.9rem; }
+    .heart:nth-child(7) { left: 60%;  top: 70%;  animation-delay: 0.15s;  font-size: 2.1rem; }
+    .heart:nth-child(8) { left: 50%;  top: 35%;  animation-delay: 0.35s;  font-size: 2.4rem; }
+    .heart:nth-child(9) { left: 25%;  top: 75%;  animation-delay: 0.25s;  font-size: 1.7rem; }
+    .heart:nth-child(10){ left: 80%;  top: 80%;  animation-delay: 0.45s;  font-size: 1.5rem; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1);   opacity: 1; }
+      50%      { transform: translateY(-12px) scale(1.1); opacity: 0.9; }
+    }
+
+    .question-block {
+      display: block;
+    }
+
+    .question-block.hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="question-block" id="questionBlock">
+      <h1>WOULD YOU BE MY VALENTINE?</h1>
+      <div class="buttons" id="buttonsArea">
+        <button type="button" class="btn btn-yes" id="btnYes">Yes</button>
+        <button type="button" class="btn btn-no" id="btnNo">No</button>
+      </div>
+    </div>
+
+    <div class="hearts-result" id="heartsResult">
+      <h2>Yay! Happy Valentine's Day!</h2>
+      <div class="hearts-animation" aria-hidden="true">
+        <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+        <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+        <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+        <span class="heart">♥</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var btnNo = document.getElementById('btnNo');
+      var btnYes = document.getElementById('btnYes');
+      var buttonsArea = document.getElementById('buttonsArea');
+      var questionBlock = document.getElementById('questionBlock');
+      var heartsResult = document.getElementById('heartsResult');
+
+      var noOffsetX = 0;
+      var noOffsetY = 0;
+      var runRadius = 100;
+      var maxOffset = 80;
+
+      function positionNoButton() {
+        var area = buttonsArea.getBoundingClientRect();
+        var centerX = area.left + area.width / 2;
+        var centerY = area.top + area.height / 2;
+        var btnWidth = btnNo.offsetWidth;
+        var btnHeight = btnNo.offsetHeight;
+        var minX = area.left - centerX + btnWidth * 0.5;
+        var maxX = area.right - centerX - btnWidth * 0.5;
+        var minY = area.top - centerY + btnHeight * 0.5;
+        var maxY = area.bottom - centerY - btnHeight * 0.5;
+        noOffsetX = Math.max(minX, Math.min(maxX, noOffsetX));
+        noOffsetY = Math.max(minY, Math.min(maxY, noOffsetY));
+        btnNo.style.left = (50 + (noOffsetX / area.width) * 100) + '%';
+        btnNo.style.top = (50 + (noOffsetY / area.height) * 100) + '%';
+        btnNo.style.transform = 'translate(-50%, -50%)';
+      }
+
+      function moveNoButton(e) {
+        var area = buttonsArea.getBoundingClientRect();
+        var centerX = area.left + area.width / 2;
+        var centerY = area.top + area.height / 2;
+        var btnCenterX = centerX + noOffsetX;
+        var btnCenterY = centerY + noOffsetY;
+        var mouseX = e.clientX;
+        var mouseY = e.clientY;
+        var dist = Math.hypot(mouseX - btnCenterX, mouseY - btnCenterY);
+        if (dist < runRadius && dist > 0) {
+          var angle = Math.atan2(btnCenterY - mouseY, btnCenterX - mouseX);
+          var runDist = (runRadius - dist) * 1.5;
+          noOffsetX += Math.cos(angle) * runDist;
+          noOffsetY += Math.sin(angle) * runDist;
+          positionNoButton();
+        }
+      }
+
+      btnNo.style.left = '50%';
+      btnNo.style.top = '50%';
+      positionNoButton();
+
+      document.addEventListener('mousemove', moveNoButton);
+      window.addEventListener('resize', positionNoButton);
+
+      btnNo.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      });
+
+      btnYes.addEventListener('click', function () {
+        questionBlock.classList.add('hidden');
+        heartsResult.classList.add('show');
+      });
+    })();
+  </script>
+</body>
+</html>
